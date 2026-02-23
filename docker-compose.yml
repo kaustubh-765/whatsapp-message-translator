@@ -1,0 +1,38 @@
+version: '3.8'
+services:
+  translator-api:
+    build:
+      context: ./server
+      dockerfile: Dockerfile.server
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - DATABASE_URL=${PROD_DB_URL:-}
+      - DEEPL_KEY=${DEEPL_KEY:-}
+      - OPENAI_KEY=${OPENAI_KEY:-}
+      - SUPABASE_URL=${SUPABASE_URL:-}
+      - SUPABASE_ANON_KEY=${SUPABASE_ANON_KEY:-}
+      - SUPABASE_SERVICE_KEY=${SUPABASE_SERVICE_KEY:-}
+      - EXTENSION_ID=${EXTENSION_ID:-}
+    ports:
+      - "3000:3000"
+    networks:
+      - wa_network
+    restart: always
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  redis-cache:
+    image: redis:alpine
+    ports:
+      - "6379:6379"
+    networks:
+      - wa_network
+    restart: always
+
+networks:
+  wa_network:
+    driver: bridge

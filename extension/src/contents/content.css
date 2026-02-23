@@ -1,0 +1,13 @@
+.wa-translator-container {
+  position: relative;
+}
+
+.wa-translate-btn-container {
+  display: block;
+  margin-top: 4px;
+}
+
+.wa-translation-overlay {
+  display: block;
+  margin-top: 4px;
+}

@@ -1,0 +1,29 @@
+{
+  "../../../../../../@crx/manifest": {
+    "file": "assets/crx-manifest.js-D1EnjaQb.js",
+    "name": "crx-manifest.js",
+    "src": "../../../../../../@crx/manifest",
+    "isEntry": true
+  },
+  "src/background/index.ts": {
+    "file": "assets/index.ts-F9U5KfIh.js",
+    "name": "index.ts",
+    "src": "src/background/index.ts",
+    "isEntry": true
+  },
+  "src/contents/whatsapp.ts": {
+    "file": "assets/whatsapp.ts-Bnfe_YxO.js",
+    "name": "whatsapp.ts",
+    "src": "src/contents/whatsapp.ts",
+    "isEntry": true,
+    "css": [
+      "assets/whatsapp-GEowlK2E.css"
+    ]
+  },
+  "src/popup/index.html": {
+    "file": "assets/popup-RQjVk0yp.js",
+    "name": "popup",
+    "src": "src/popup/index.html",
+    "isEntry": true
+  }
+}

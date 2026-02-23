@@ -1,0 +1,22 @@
+{
+  "name": "whatsapp-translator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "WhatsApp Web Translation Extension with Backend API",
+  "scripts": {
+    "dev:extension": "npm run dev --workspace=extension",
+    "dev:server": "npm run dev --workspace=server",
+    "build:extension": "npm run build --workspace=extension",
+    "build:server": "npm run build --workspace=server",
+    "test:extension": "npm run test --workspace=extension",
+    "test:server": "npm run test --workspace=server",
+    "test": "npm run test:extension && npm run test:server",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:build": "docker-compose build"
+  },
+  "workspaces": [
+    "extension",
+    "server"
+  ]
+}
